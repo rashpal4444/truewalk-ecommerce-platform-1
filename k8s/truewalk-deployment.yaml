@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: truewalk-website
+  namespace: default
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: truewalk-website
+
+  template:
+    metadata:
+      labels:
+        app: truewalk-website
+
+    spec:
+      containers:
+        - name: website
+          image: rashpal4444/truewalk-website:v1
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

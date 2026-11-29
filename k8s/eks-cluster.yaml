@@ -1,0 +1,50 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: truewalk-eks
+  region: ap-south-1
+  version: "1.36"
+
+vpc:
+  id: vpc-0e77d6d461f8fba63
+
+  subnets:
+    public:
+      ap-south-1a:
+        id: subnet-0b52d5b19280b0bb4
+      ap-south-1b:
+        id: subnet-05861399f2763485a
+
+    private:
+      ap-south-1a:
+        id: subnet-0825a8492fd77a211
+      ap-south-1b:
+        id: subnet-01a3fc8b8ca6563df
+
+managedNodeGroups:
+  - name: truewalk-workers
+    instanceType: m7i-flex.large
+
+    minSize: 2
+    desiredCapacity: 2
+    maxSize: 3
+
+    volumeSize: 30
+    volumeType: gp3
+
+    privateNetworking: true
+    disableIMDSv1: true
+
+    subnets:
+      - ap-south-1a
+      - ap-south-1b
+
+    labels:
+      project: truewalk
+      environment: learning
+
+    tags:
+      Project: TRUEWALK
+      Environment: Learning
+      ManagedBy: eksctl
